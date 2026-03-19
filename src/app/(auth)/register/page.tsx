@@ -350,7 +350,7 @@ export default function RegisterPage() {
                 <button
                   onClick={handleRegister}
                   disabled={isLoading}
-                  className="flex items-center gap-3 px-8 py-4 bg-white text-black font-medium text-sm hover:bg-white/90 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="flex items-center gap-3 px-8 py-4 bg-gradient-to-r from-brand to-brand-dim text-white font-semibold text-sm rounded-lg shadow-lg shadow-brand/30 hover:shadow-xl hover:shadow-brand/40 transition-all disabled:opacity-50 disabled:cursor-not-allowed hover:-translate-y-0.5"
                 >
                   {isLoading ? (
                     <>
@@ -369,7 +369,7 @@ export default function RegisterPage() {
         </AnimatePresence>
 
         <motion.p variants={fadeSlideUp} className="mt-16 text-white/40 text-sm">
-          Already have an account? <Link href="/login" className="text-white hover:underline">Sign in →</Link>
+          Already have an account? <Link href="/login" className="text-brand hover:text-brand-light transition-colors font-medium">Sign in →</Link>
         </motion.p>
       </motion.div>
     </div>

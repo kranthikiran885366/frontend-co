@@ -7,13 +7,15 @@
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600&family=Bricolage+Grotesque:opsz,wght@12..96,300..800&display=swap" rel="stylesheet">
 <style>
   :root {
-    --color-canvas: #FAF9F6;
-    --color-ink: #181816;
-    --color-stone: #6B6B67;
-    --mesh-1: rgba(255, 238, 204, 0.4); 
-    --mesh-2: rgba(220, 240, 255, 0.4); 
-    --mesh-3: rgba(240, 230, 255, 0.4); 
-    --mesh-4: rgba(230, 255, 230, 0.3);
+    --color-canvas: #FFFFFF;
+    --color-ink: #1A1926;
+    --color-stone: #8A92A6;
+    --color-brand: #6366F1;
+    --color-brand-light: #818CF8;
+    --mesh-1: rgba(99, 102, 241, 0.15);
+    --mesh-2: rgba(16, 185, 129, 0.12);
+    --mesh-3: rgba(6, 182, 212, 0.1);
+    --mesh-4: rgba(20, 184, 166, 0.08);
     --font-sans: 'Plus Jakarta Sans', sans-serif;
     --font-display: 'Bricolage Grotesque', sans-serif;
   }
@@ -97,25 +99,28 @@
 
   .title {
     font-family: var(--font-display);
-    font-weight: 500;
+    font-weight: 700;
     font-size: clamp(4.5rem, 14vw, 16rem);
     line-height: 0.82;
     letter-spacing: -0.04em;
-    color: var(--color-ink);
+    background: linear-gradient(135deg, var(--color-ink) 0%, var(--color-brand) 50%, var(--color-ink) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
     position: relative;
     z-index: 2;
     left: -0.06em;
   }
-  
+
   .title-shadow {
     position: absolute;
     top: 0; left: -0.06em;
     color: transparent;
-    -webkit-text-stroke: 1px rgba(24, 24, 22, 0.08); /* Ink color faint outline */
+    -webkit-text-stroke: 1px rgba(99, 102, 241, 0.15);
     z-index: 1;
     transform: translate(-1vw, 2vw);
     font-family: var(--font-display);
-    font-weight: 500;
+    font-weight: 700;
     font-size: clamp(4.5rem, 14vw, 16rem);
     line-height: 0.82;
     letter-spacing: -0.04em;
@@ -127,7 +132,7 @@
     line-height: 1.6;
     color: var(--color-stone);
     max-width: 32em;
-    font-weight: 300;
+    font-weight: 400;
     margin-bottom: 4rem;
     margin-left: 0.5rem;
   }
@@ -139,59 +144,70 @@
     gap: 1.5rem;
     font-family: var(--font-sans);
     font-size: 1.125rem;
-    color: var(--color-ink);
+    color: white;
     text-decoration: none;
-    font-weight: 400;
-    padding: 0.5rem;
+    font-weight: 600;
+    padding: 0.75rem 1.5rem;
     position: relative;
     cursor: pointer;
     margin-left: 0.5rem;
+    background: linear-gradient(135deg, var(--color-brand) 0%, #818CF8 100%);
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(99, 102, 241, 0.3);
+    transition: all 0.4s cubic-bezier(0.19, 1, 0.22, 1);
   }
 
   .circle-arrow {
-    width: 48px;
-    height: 48px;
+    width: 44px;
+    height: 44px;
     border-radius: 50%;
-    border: 1px solid var(--color-ink);
+    border: none;
+    background: rgba(255, 255, 255, 0.2);
     display: flex;
     align-items: center;
     justify-content: center;
-    transition: all 0.6s cubic-bezier(0.19, 1, 0.22, 1);
+    transition: all 0.4s cubic-bezier(0.19, 1, 0.22, 1);
     position: relative;
     overflow: hidden;
+    backdrop-filter: blur(10px);
   }
-  
+
   .circle-arrow::before {
     content: '';
     position: absolute;
     inset: 0;
-    background: var(--color-ink);
+    background: rgba(255, 255, 255, 0.3);
     border-radius: 50%;
     transform: scale(0);
-    transition: transform 0.6s cubic-bezier(0.19, 1, 0.22, 1);
+    transition: transform 0.4s cubic-bezier(0.19, 1, 0.22, 1);
     z-index: 0;
   }
 
   .circle-arrow svg {
-    width: 16px;
-    height: 16px;
+    width: 18px;
+    height: 18px;
     fill: none;
-    stroke: var(--color-ink);
-    stroke-width: 1.5;
+    stroke: white;
+    stroke-width: 2;
     position: relative;
     z-index: 1;
-    transition: stroke 0.6s cubic-bezier(0.19, 1, 0.22, 1), transform 0.6s cubic-bezier(0.19, 1, 0.22, 1);
+    transition: stroke 0.4s cubic-bezier(0.19, 1, 0.22, 1), transform 0.4s cubic-bezier(0.19, 1, 0.22, 1);
   }
 
+  .enter-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(99, 102, 241, 0.4);
+  }
   .enter-btn:hover .circle-arrow {
+    background: rgba(255, 255, 255, 0.3);
     transform: scale(1.1);
   }
   .enter-btn:hover .circle-arrow::before {
     transform: scale(1);
   }
   .enter-btn:hover .circle-arrow svg {
-    stroke: var(--color-canvas);
-    transform: translateX(2px) rotate(-45deg);
+    stroke: white;
+    transform: translateX(3px);
   }
 
   #cursor-follower {

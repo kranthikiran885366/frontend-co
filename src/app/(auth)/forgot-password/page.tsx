@@ -302,7 +302,7 @@ export default function ForgotPasswordPage() {
 
               <button onClick={submitStep1}
                 disabled={isSubmitting}
-                className="flex items-center gap-3 px-8 py-4 bg-white text-black font-medium text-sm self-start hover:bg-white/90 transition-colors disabled:opacity-50 disabled:cursor-not-allowed">
+                className="flex items-center gap-3 px-8 py-4 bg-gradient-to-r from-brand to-brand-dim text-white font-semibold text-sm self-start rounded-lg shadow-lg shadow-brand/30 hover:shadow-xl hover:shadow-brand/40 transition-all disabled:opacity-50 disabled:cursor-not-allowed hover:-translate-y-0.5">
                 Send OTP <ArrowRight className="w-4 h-4" />
               </button>
             </motion.div>
@@ -349,7 +349,7 @@ export default function ForgotPasswordPage() {
                 <button
                   onClick={submitStep2}
                   disabled={otpTimer === 0 || isSubmitting}
-                  className="flex items-center gap-3 px-8 py-4 bg-white text-black font-medium text-sm hover:bg-white/90 transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
+                  className="flex items-center gap-3 px-8 py-4 bg-gradient-to-r from-brand to-brand-dim text-white font-semibold text-sm rounded-lg shadow-lg shadow-brand/30 hover:shadow-xl hover:shadow-brand/40 transition-all disabled:opacity-40 disabled:cursor-not-allowed hover:-translate-y-0.5"
                 >
                   Verify <ArrowRight className="w-4 h-4" />
                 </button>
@@ -413,7 +413,7 @@ export default function ForgotPasswordPage() {
                 <button onClick={() => setStep(1)} className="text-white/30 hover:text-white transition-colors text-sm font-mono">← Back</button>
                 <button onClick={submitStep3}
                   disabled={isSubmitting}
-                  className="flex items-center gap-3 px-8 py-4 bg-white text-black font-medium text-sm self-start hover:bg-white/90 transition-colors disabled:opacity-50 disabled:cursor-not-allowed">
+                  className="flex items-center gap-3 px-8 py-4 bg-gradient-to-r from-brand to-brand-dim text-white font-semibold text-sm self-start rounded-lg shadow-lg shadow-brand/30 hover:shadow-xl hover:shadow-brand/40 transition-all disabled:opacity-50 disabled:cursor-not-allowed hover:-translate-y-0.5">
                   Update Password <ArrowRight className="w-4 h-4" />
                 </button>
               </div>
@@ -432,7 +432,7 @@ export default function ForgotPasswordPage() {
                 </p>
               </div>
               <Link href="/login"
-                className="flex items-center gap-3 px-8 py-4 bg-white text-black font-medium text-sm self-start hover:bg-white/90 transition-colors">
+                className="flex items-center gap-3 px-8 py-4 bg-gradient-to-r from-brand to-brand-dim text-white font-semibold text-sm self-start rounded-lg shadow-lg shadow-brand/30 hover:shadow-xl hover:shadow-brand/40 transition-all hover:-translate-y-0.5">
                 Go to Sign In <ArrowRight className="w-4 h-4" />
               </Link>
             </motion.div>
@@ -443,7 +443,7 @@ export default function ForgotPasswordPage() {
         {step < 3 && (
           <motion.p variants={fadeSlideUp} className="mt-16 text-white/40 text-sm">
             Remember your password?{" "}
-            <Link href="/login" className="text-white hover:underline">Sign in →</Link>
+            <Link href="/login" className="text-brand hover:text-brand-light transition-colors font-medium">Sign in →</Link>
           </motion.p>
         )}
       </motion.div>

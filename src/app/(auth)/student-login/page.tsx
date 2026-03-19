@@ -283,7 +283,7 @@ export default function StudentLoginPage() {
                 </div>
               </div>
               <Link href="/forgot-password"
-                className="flex items-center justify-between px-6 py-4 bg-white text-black text-sm font-medium hover:bg-white/90 transition-colors">
+                className="flex items-center justify-between px-6 py-4 bg-gradient-to-r from-brand to-brand-dim text-white text-sm font-semibold rounded-lg shadow-lg shadow-brand/30 hover:shadow-xl hover:shadow-brand/40 transition-all hover:-translate-y-0.5">
                 Reset Password <ArrowRight className="w-4 h-4" />
               </Link>
             </motion.div>
@@ -358,7 +358,7 @@ export default function StudentLoginPage() {
                   )}
                 </AnimatePresence>
                 <div className="flex justify-end mt-1">
-                  <Link href="/forgot-password" className="text-[10px] font-mono text-white/30 hover:text-cyan-400 transition-colors uppercase tracking-widest">
+                  <Link href="/forgot-password" className="text-[10px] font-mono text-white/40 hover:text-brand transition-colors uppercase tracking-widest font-medium">
                     Forgot password?
                   </Link>
                 </div>
@@ -387,7 +387,7 @@ export default function StudentLoginPage() {
                 <button
                   type="submit"
                   disabled={isLoading || !roll || !password}
-                  className="w-full flex items-center justify-center gap-3 py-4 bg-cyan-500 text-white font-medium text-sm hover:bg-cyan-400 transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
+                  className="w-full flex items-center justify-center gap-3 py-4 bg-gradient-to-r from-brand to-brand-dim text-white font-semibold text-sm rounded-lg shadow-lg shadow-brand/30 hover:shadow-xl hover:shadow-brand/40 transition-all disabled:opacity-40 disabled:cursor-not-allowed hover:-translate-y-0.5"
                 >
                   {isLoading
                     ? <><Loader2 className="w-4 h-4 animate-spin" /> Signing in…</>
@@ -397,9 +397,9 @@ export default function StudentLoginPage() {
             </motion.form>
           )}
 
-          <p className="mt-10 text-white/20 text-xs font-mono text-center">
+          <p className="mt-10 text-white/40 text-xs font-mono text-center">
             Faculty or staff?{" "}
-            <Link href="/login" className="text-white/40 hover:text-cyan-400 transition-colors">
+            <Link href="/login" className="text-brand hover:text-brand-light transition-colors font-medium">
               Use the main portal →
             </Link>
           </p>
