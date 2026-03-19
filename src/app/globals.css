@@ -1,0 +1,259 @@
+@import "tailwindcss";
+
+@theme {
+  /* ─── Canvas tokens ──────────────────────────────────────────── */
+
+  /* Light surface (landing / marketing) */
+  --color-cosmic:   #F7F4EF;
+  --color-void:     #EDE9E2;
+  --color-abyss:    #E2DDD5;
+
+  /* Dark shell surface (authenticated app) */
+  --color-shell:        #16130F;
+  --color-shell-raised: #1E1A14;
+  --color-shell-card:   #252018;
+  --color-shell-border: rgba(255, 255, 255, 0.07);
+
+  /* ─── Ink hierarchy (light pages) ───────────────────────────── */
+  --color-ink:           #1C1A16;
+  --color-ink-secondary: #4A4640;
+  --color-ink-tertiary:  #8C8880;
+  --color-ink-faint:     #B8B4AC;
+  --color-ink-ghost:     #D4D0C8;
+
+  /* Surface aliases (kept for compat) */
+  --color-surface:       #1C1A16;
+  --color-surface-dim:   #4A4640;
+  --color-surface-muted: #8C8880;
+
+  /* ─── Brand — warm amber-gold ────────────────────────────────── */
+  --color-brand:       #C4922A;
+  --color-brand-light: #D9AE58;
+  --color-brand-dim:   #9A7020;
+
+  /* ─── Aurora — sage green ────────────────────────────────────── */
+  --color-aurora:     #4A8C6E;
+  --color-aurora-dim: #336050;
+
+  /* ─── Insight — dusty teal ───────────────────────────────────── */
+  --color-insight:     #4A7A8C;
+  --color-insight-dim: #325A6A;
+
+  /* ─── Attain — forest green ──────────────────────────────────── */
+  --color-attain:     #5A9068;
+  --color-attain-dim: #3E6A4C;
+
+  /* ─── Warn — terracotta ──────────────────────────────────────── */
+  --color-warn:     #C87840;
+  --color-warn-dim: #9A5C28;
+
+  /* ─── Alert — brick red ──────────────────────────────────────── */
+  --color-alert:     #C45248;
+  --color-alert-dim: #9A3C34;
+
+  /* Interactive */
+  --color-hover:      rgba(0, 0, 0, 0.03);
+  --color-active:     rgba(0, 0, 0, 0.06);
+  --color-focus-ring: rgba(196, 146, 42, 0.4);
+
+  /* Typography */
+  --font-display: var(--font-bricolage);
+  --font-sans:    var(--font-jakarta);
+  --font-mono:    var(--font-jetbrains);
+
+  /* Compat aliases */
+  --color-canvas:        #F7F4EF;
+  --color-stone:         #8C8880;
+  --color-sand:          #E2DDD5;
+  --color-accent:        #C4922A;
+  --color-surface-hover: rgba(0, 0, 0, 0.03);
+}
+
+/* ─── BASE ───────────────────────────────────────────────────────── */
+@layer base {
+  /*
+   * Default: dark shell for the whole app.
+   * Light-page sections opt-in via .light-page.
+   */
+  html {
+    background: var(--color-shell);
+    color: #F0EDE8;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+    background: var(--color-shell);
+    color: #F0EDE8;
+  }
+
+  ::selection {
+    background-color: rgba(196, 146, 42, 0.25);
+    color: #F0EDE8;
+  }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 5px; height: 5px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.12);
+    border-radius: 99px;
+  }
+  ::-webkit-scrollbar-thumb:hover { background: rgba(255, 255, 255, 0.22); }
+
+  /* Focus ring */
+  *:focus-visible {
+    outline: 2px solid var(--color-focus-ring);
+    outline-offset: 2px;
+  }
+}
+
+/* ─── LIGHT PAGE (landing / home / marketing) ────────────────────── */
+.light-page {
+  background-color: var(--color-cosmic);
+  color: var(--color-ink);
+}
+
+.light-page ::selection {
+  background-color: rgba(196, 146, 42, 0.15);
+  color: var(--color-ink);
+}
+
+.light-page ::-webkit-scrollbar-thumb {
+  background: var(--color-ink-ghost);
+}
+.light-page ::-webkit-scrollbar-thumb:hover {
+  background: var(--color-ink-faint);
+}
+
+.light-page h1, .light-page .text-display {
+  font-size: clamp(2.6rem, 6vw, 5.5rem);
+  font-family: var(--font-display);
+  font-weight: 500;
+  line-height: 0.96;
+  letter-spacing: -0.025em;
+  color: var(--color-ink);
+}
+.light-page h2, .light-page .text-h1 {
+  font-size: clamp(1.8rem, 3.5vw, 3.5rem);
+  font-family: var(--font-display);
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: -0.018em;
+  color: var(--color-ink);
+}
+.light-page h3, .light-page .text-h2 {
+  font-size: clamp(1.15rem, 1.8vw, 1.7rem);
+  font-family: var(--font-sans);
+  font-weight: 400;
+  line-height: 1.35;
+  letter-spacing: -0.008em;
+  color: var(--color-ink);
+}
+.light-page p, .light-page .text-body {
+  font-size: clamp(0.95rem, 1.1vw, 1.15rem);
+  line-height: 1.7;
+  color: var(--color-ink-secondary);
+  font-weight: 350;
+}
+.light-page .text-caption {
+  font-size: 0.82rem;
+  color: var(--color-ink-tertiary);
+  letter-spacing: 0.008em;
+}
+
+/* ─── Academic UI primitives ─────────────────────────────────────── */
+.acad-page {
+  background: var(--color-cosmic);
+  color: var(--color-ink);
+}
+
+.acad-wrap {
+  margin-left: auto;
+  margin-right: auto;
+  max-width: 1120px;
+  padding-left: 1.25rem;
+  padding-right: 1.25rem;
+}
+
+.acad-h1 {
+  font-family: var(--font-display);
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  line-height: 1.06;
+  font-size: clamp(2rem, 3.2vw, 3.15rem);
+  color: var(--color-ink);
+}
+
+.acad-h2 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.012em;
+  line-height: 1.18;
+  font-size: clamp(1.4rem, 2.2vw, 2rem);
+  color: var(--color-ink);
+}
+
+.acad-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-ink-tertiary);
+}
+
+.acad-body {
+  font-size: 1rem;
+  line-height: 1.8;
+  color: var(--color-ink-secondary);
+  font-weight: 360;
+}
+
+.acad-link {
+  color: var(--color-brand);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  transition: color 160ms ease, text-underline-offset 160ms ease;
+}
+.acad-link:hover {
+  color: var(--color-brand-dim);
+  text-underline-offset: 4px;
+}
+
+.acad-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 600;
+  color: #F0EDE8;
+  background: var(--color-brand);
+  padding: 0.75rem 1.05rem;
+  transition: background 160ms ease, transform 160ms ease;
+}
+.acad-action:hover {
+  background: var(--color-brand-dim);
+  transform: translateY(-1px);
+}
+
+.acad-muted-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 600;
+  color: var(--color-brand);
+  background: transparent;
+  padding: 0.65rem 0;
+  transition: color 160ms ease, transform 160ms ease;
+}
+.acad-muted-action:hover {
+  color: var(--color-brand-dim);
+  transform: translateY(-1px);
+}
+
+.acad-rule {
+  height: 1px;
+  background: var(--color-ink-ghost);
+}

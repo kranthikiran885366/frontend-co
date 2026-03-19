@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vignan's University</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600&family=Bricolage+Grotesque:opsz,wght@12..96,300..800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --color-canvas: #FAF9F6;
+    --color-ink: #181816;
+    --color-stone: #6B6B67;
+    --mesh-1: rgba(255, 238, 204, 0.4); 
+    --mesh-2: rgba(220, 240, 255, 0.4); 
+    --mesh-3: rgba(240, 230, 255, 0.4); 
+    --mesh-4: rgba(230, 255, 230, 0.3);
+    --font-sans: 'Plus Jakarta Sans', sans-serif;
+    --font-display: 'Bricolage Grotesque', sans-serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 10vw;
+    overflow: hidden;
+  }
+
+  /* Rich Organic Mesh Background */
+  .mesh-container {
+    position: fixed;
+    inset: -20%;
+    z-index: -2;
+    background: var(--color-canvas);
+    filter: blur(80px);
+    opacity: 0.8;
+  }
+  
+  .mesh-blob {
+    position: absolute;
+    border-radius: 50%;
+    mix-blend-mode: multiply;
+    animation: drift 25s infinite alternate cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .blob-1 { top: 10%; left: 20%; width: 50vw; height: 50vw; background: var(--mesh-1); animation-delay: 0s; }
+  .blob-2 { top: 40%; right: 10%; width: 45vw; height: 45vw; background: var(--mesh-2); animation-delay: -5s; animation-direction: alternate-reverse; }
+  .blob-3 { bottom: 0%; left: 30%; width: 55vw; height: 55vw; background: var(--mesh-3); animation-delay: -10s; }
+  .blob-4 { top: 20%; left: 50%; width: 40vw; height: 40vw; background: var(--mesh-4); animation-delay: -15s; animation-direction: alternate-reverse; }
+
+  @keyframes drift {
+    0%   { transform: translate(0, 0) scale(1) rotate(0deg); }
+    33%  { transform: translate(5vw, -5vw) scale(1.1) rotate(10deg); }
+    66%  { transform: translate(-3vw, 8vw) scale(0.9) rotate(-5deg); }
+    100% { transform: translate(8vw, 4vw) scale(1.05) rotate(15deg); }
+  }
+
+  /* Paper Noise Texture */
+  .noise {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    opacity: 0.04;
+    pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+  }
+
+  .container {
+    max-width: 1400px;
+    margin: 0 auto;
+    width: 100%;
+    position: relative;
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeUp 1.2s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Elegant Typography */
+  .title-wrapper {
+    position: relative;
+    display: inline-block;
+    margin-bottom: 2rem;
+  }
+
+  .title {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: clamp(4.5rem, 14vw, 16rem);
+    line-height: 0.82;
+    letter-spacing: -0.04em;
+    color: var(--color-ink);
+    position: relative;
+    z-index: 2;
+    left: -0.06em;
+  }
+  
+  .title-shadow {
+    position: absolute;
+    top: 0; left: -0.06em;
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(24, 24, 22, 0.08); /* Ink color faint outline */
+    z-index: 1;
+    transform: translate(-1vw, 2vw);
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: clamp(4.5rem, 14vw, 16rem);
+    line-height: 0.82;
+    letter-spacing: -0.04em;
+    pointer-events: none;
+  }
+
+  .subtitle {
+    font-size: clamp(1rem, 2vw, 1.25rem);
+    line-height: 1.6;
+    color: var(--color-stone);
+    max-width: 32em;
+    font-weight: 300;
+    margin-bottom: 4rem;
+    margin-left: 0.5rem;
+  }
+
+  /* Organic interaction button */
+  .enter-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 1.5rem;
+    font-family: var(--font-sans);
+    font-size: 1.125rem;
+    color: var(--color-ink);
+    text-decoration: none;
+    font-weight: 400;
+    padding: 0.5rem;
+    position: relative;
+    cursor: pointer;
+    margin-left: 0.5rem;
+  }
+
+  .circle-arrow {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    border: 1px solid var(--color-ink);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.6s cubic-bezier(0.19, 1, 0.22, 1);
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .circle-arrow::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--color-ink);
+    border-radius: 50%;
+    transform: scale(0);
+    transition: transform 0.6s cubic-bezier(0.19, 1, 0.22, 1);
+    z-index: 0;
+  }
+
+  .circle-arrow svg {
+    width: 16px;
+    height: 16px;
+    fill: none;
+    stroke: var(--color-ink);
+    stroke-width: 1.5;
+    position: relative;
+    z-index: 1;
+    transition: stroke 0.6s cubic-bezier(0.19, 1, 0.22, 1), transform 0.6s cubic-bezier(0.19, 1, 0.22, 1);
+  }
+
+  .enter-btn:hover .circle-arrow {
+    transform: scale(1.1);
+  }
+  .enter-btn:hover .circle-arrow::before {
+    transform: scale(1);
+  }
+  .enter-btn:hover .circle-arrow svg {
+    stroke: var(--color-canvas);
+    transform: translateX(2px) rotate(-45deg);
+  }
+
+  #cursor-follower {
+    position: fixed;
+    top: 0; left: 0;
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255,255,255,0.8) 0%, rgba(255,255,255,0) 70%);
+    mix-blend-mode: color-dodge;
+    pointer-events: none;
+    z-index: 50;
+    transform: translate(-50%, -50%);
+    transition: width 0.3s, height 0.3s;
+  }
+  
+  .interacting #cursor-follower {
+    width: 150px;
+    height: 150px;
+  }
+
+  /* Decorative line */
+  .line {
+    position: absolute;
+    top: 50%;
+    left: -10vw;
+    width: 30vw;
+    height: 1px;
+    background: var(--color-ink);
+    opacity: 0.1;
+    transform: rotate(-35deg);
+    pointer-events: none;
+  }
+</style>
+</head>
+<body>
+
+<div class="mesh-container">
+  <div class="mesh-blob blob-1"></div>
+  <div class="mesh-blob blob-2"></div>
+  <div class="mesh-blob blob-3"></div>
+  <div class="mesh-blob blob-4"></div>
+</div>
+<div class="noise"></div>
+<div id="cursor-follower"></div>
+
+<div class="line"></div>
+
+<div class="container">
+  <div class="title-wrapper">
+    <div class="title-shadow">Vignan's.</div>
+    <h1 class="title">Vignan's.</h1>
+  </div>
+  
+  <p class="subtitle">Foundation for Science, Technology & Research. <br>Deemed to be University. Estd. u/s 3 of UGC Act 1956.</p>
+  
+  <a href="/home" class="enter-btn">
+    <div class="circle-arrow">
+      <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+    <span>Enter Platform</span>
+  </a>
+</div>
+
+<script>
+  // Magnetic cursor follower with spring physics
+  const follower = document.getElementById('cursor-follower');
+  let mouseX = window.innerWidth / 2;
+  let mouseY = window.innerHeight / 2;
+  let currentX = mouseX;
+  let currentY = mouseY;
+
+  document.addEventListener('mousemove', (e) => {
+    mouseX = e.clientX;
+    mouseY = e.clientY;
+  });
+
+  const enterBtn = document.querySelector('.enter-btn');
+  enterBtn.addEventListener('mouseenter', () => document.body.classList.add('interacting'));
+  enterBtn.addEventListener('mouseleave', () => document.body.classList.remove('interacting'));
+
+  function render() {
+    // Smoother spring interpolation
+    currentX += (mouseX - currentX) * 0.12;
+    currentY += (mouseY - currentY) * 0.12;
+
+    follower.style.transform = `translate(${currentX - 150}px, ${currentY - 150}px)`; // 150 is half base width
+    requestAnimationFrame(render);
+  }
+
+  requestAnimationFrame(render);
+</script>
+
+</body>
+</html>
