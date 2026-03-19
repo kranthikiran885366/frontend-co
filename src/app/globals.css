@@ -3,58 +3,58 @@
 @theme {
   /* ─── Canvas tokens ──────────────────────────────────────────── */
 
-  /* Light surface (landing / marketing) */
-  --color-cosmic:   #F7F4EF;
-  --color-void:     #EDE9E2;
-  --color-abyss:    #E2DDD5;
+  /* Light surface (landing / marketing) - Pure white */
+  --color-cosmic:   #FFFFFF;
+  --color-void:     #F8F9FA;
+  --color-abyss:    #EFF0F2;
 
   /* Dark shell surface (authenticated app) */
-  --color-shell:        #16130F;
-  --color-shell-raised: #1E1A14;
-  --color-shell-card:   #252018;
-  --color-shell-border: rgba(255, 255, 255, 0.07);
+  --color-shell:        #0F0E0F;
+  --color-shell-raised: #1A1820;
+  --color-shell-card:   #242229;
+  --color-shell-border: rgba(255, 255, 255, 0.08);
 
   /* ─── Ink hierarchy (light pages) ───────────────────────────── */
-  --color-ink:           #1C1A16;
-  --color-ink-secondary: #4A4640;
-  --color-ink-tertiary:  #8C8880;
-  --color-ink-faint:     #B8B4AC;
-  --color-ink-ghost:     #D4D0C8;
+  --color-ink:           #1A1926;
+  --color-ink-secondary: #4B5565;
+  --color-ink-tertiary:  #8A92A6;
+  --color-ink-faint:     #B8BCC8;
+  --color-ink-ghost:     #E5E8EE;
 
   /* Surface aliases (kept for compat) */
-  --color-surface:       #1C1A16;
-  --color-surface-dim:   #4A4640;
-  --color-surface-muted: #8C8880;
+  --color-surface:       #1A1926;
+  --color-surface-dim:   #4B5565;
+  --color-surface-muted: #8A92A6;
 
-  /* ─── Brand — warm amber-gold ────────────────────────────────── */
-  --color-brand:       #C4922A;
-  --color-brand-light: #D9AE58;
-  --color-brand-dim:   #9A7020;
+  /* ─── Brand — vibrant gradient blue-to-purple ────────────────────────────────── */
+  --color-brand:       #6366F1;
+  --color-brand-light: #818CF8;
+  --color-brand-dim:   #4F46E5;
 
-  /* ─── Aurora — sage green ────────────────────────────────────── */
-  --color-aurora:     #4A8C6E;
-  --color-aurora-dim: #336050;
+  /* ─── Aurora — vibrant emerald ────────────────────────────────────── */
+  --color-aurora:     #10B981;
+  --color-aurora-dim: #059669;
 
-  /* ─── Insight — dusty teal ───────────────────────────────────── */
-  --color-insight:     #4A7A8C;
-  --color-insight-dim: #325A6A;
+  /* ─── Insight — bright cyan ───────────────────────────────────── */
+  --color-insight:     #06B6D4;
+  --color-insight-dim: #0891B2;
 
-  /* ─── Attain — forest green ──────────────────────────────────── */
-  --color-attain:     #5A9068;
-  --color-attain-dim: #3E6A4C;
+  /* ─── Attain — vibrant teal ──────────────────────────────────── */
+  --color-attain:     #14B8A6;
+  --color-attain-dim: #0D9488;
 
-  /* ─── Warn — terracotta ──────────────────────────────────────── */
-  --color-warn:     #C87840;
-  --color-warn-dim: #9A5C28;
+  /* ─── Warn — warm orange ──────────────────────────────────────── */
+  --color-warn:     #F59E0B;
+  --color-warn-dim: #D97706;
 
-  /* ─── Alert — brick red ──────────────────────────────────────── */
-  --color-alert:     #C45248;
-  --color-alert-dim: #9A3C34;
+  /* ─── Alert — vibrant red ──────────────────────────────────── */
+  --color-alert:     #EF4444;
+  --color-alert-dim: #DC2626;
 
   /* Interactive */
-  --color-hover:      rgba(0, 0, 0, 0.03);
-  --color-active:     rgba(0, 0, 0, 0.06);
-  --color-focus-ring: rgba(196, 146, 42, 0.4);
+  --color-hover:      rgba(99, 102, 241, 0.08);
+  --color-active:     rgba(99, 102, 241, 0.12);
+  --color-focus-ring: rgba(99, 102, 241, 0.25);
 
   /* Typography */
   --font-display: var(--font-bricolage);
@@ -62,11 +62,11 @@
   --font-mono:    var(--font-jetbrains);
 
   /* Compat aliases */
-  --color-canvas:        #F7F4EF;
-  --color-stone:         #8C8880;
-  --color-sand:          #E2DDD5;
-  --color-accent:        #C4922A;
-  --color-surface-hover: rgba(0, 0, 0, 0.03);
+  --color-canvas:        #FFFFFF;
+  --color-stone:         #8A92A6;
+  --color-sand:          #EFF0F2;
+  --color-accent:        #6366F1;
+  --color-surface-hover: rgba(99, 102, 241, 0.08);
 }
 
 /* ─── BASE ───────────────────────────────────────────────────────── */
@@ -117,7 +117,7 @@
 }
 
 .light-page ::selection {
-  background-color: rgba(196, 146, 42, 0.15);
+  background-color: rgba(99, 102, 241, 0.2);
   color: var(--color-ink);
 }
 
@@ -125,13 +125,13 @@
   background: var(--color-ink-ghost);
 }
 .light-page ::-webkit-scrollbar-thumb:hover {
-  background: var(--color-ink-faint);
+  background: var(--color-ink-tertiary);
 }
 
 .light-page h1, .light-page .text-display {
   font-size: clamp(2.6rem, 6vw, 5.5rem);
   font-family: var(--font-display);
-  font-weight: 500;
+  font-weight: 600;
   line-height: 0.96;
   letter-spacing: -0.025em;
   color: var(--color-ink);
@@ -139,7 +139,7 @@
 .light-page h2, .light-page .text-h1 {
   font-size: clamp(1.8rem, 3.5vw, 3.5rem);
   font-family: var(--font-display);
-  font-weight: 400;
+  font-weight: 500;
   line-height: 1.08;
   letter-spacing: -0.018em;
   color: var(--color-ink);
@@ -147,7 +147,7 @@
 .light-page h3, .light-page .text-h2 {
   font-size: clamp(1.15rem, 1.8vw, 1.7rem);
   font-family: var(--font-sans);
-  font-weight: 400;
+  font-weight: 500;
   line-height: 1.35;
   letter-spacing: -0.008em;
   color: var(--color-ink);
@@ -156,12 +156,14 @@
   font-size: clamp(0.95rem, 1.1vw, 1.15rem);
   line-height: 1.7;
   color: var(--color-ink-secondary);
-  font-weight: 350;
+  font-weight: 400;
 }
 .light-page .text-caption {
   font-size: 0.82rem;
-  color: var(--color-ink-tertiary);
-  letter-spacing: 0.008em;
+  color: var(--color-brand);
+  letter-spacing: 0.1em;
+  font-weight: 600;
+  text-transform: uppercase;
 }
 
 /* ─── Academic UI primitives ─────────────────────────────────────── */
@@ -228,14 +230,17 @@
   align-items: center;
   gap: 0.5rem;
   font-weight: 600;
-  color: #F0EDE8;
+  color: white;
   background: var(--color-brand);
-  padding: 0.75rem 1.05rem;
-  transition: background 160ms ease, transform 160ms ease;
+  padding: 0.85rem 1.5rem;
+  border-radius: 8px;
+  transition: all 200ms ease;
+  box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
 }
 .acad-action:hover {
   background: var(--color-brand-dim);
-  transform: translateY(-1px);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(99, 102, 241, 0.4);
 }
 
 .acad-muted-action {
@@ -246,7 +251,7 @@
   color: var(--color-brand);
   background: transparent;
   padding: 0.65rem 0;
-  transition: color 160ms ease, transform 160ms ease;
+  transition: all 200ms ease;
 }
 .acad-muted-action:hover {
   color: var(--color-brand-dim);
@@ -255,5 +260,5 @@
 
 .acad-rule {
   height: 1px;
-  background: var(--color-ink-ghost);
+  background: linear-gradient(to right, var(--color-ink-ghost) 0%, transparent 100%);
 }

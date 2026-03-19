@@ -133,7 +133,7 @@ function ResetPasswordContent() {
                 {errors.confirm && <span className="text-alert text-sm font-mono">{errors.confirm}</span>}
               </label>
 
-              <button onClick={submit} disabled={!!user && !currentPassword} className="mt-4 px-8 py-4 bg-white text-black font-medium text-sm self-start hover:bg-white/90 transition-colors disabled:opacity-50 disabled:cursor-not-allowed">
+              <button onClick={submit} disabled={!!user && !currentPassword} className="mt-4 px-8 py-4 bg-gradient-to-r from-brand to-brand-dim text-white font-semibold text-sm self-start rounded-lg shadow-lg shadow-brand/30 hover:shadow-xl hover:shadow-brand/40 transition-all disabled:opacity-50 disabled:cursor-not-allowed hover:-translate-y-0.5">
                 {loading ? "Updating…" : "Reset Password"}
               </button>
             </motion.div>
@@ -143,7 +143,7 @@ function ResetPasswordContent() {
             <CheckCircle2 className="w-16 h-16 text-brand" />
             <h1 className="text-4xl font-display text-white">Password updated.</h1>
             <p className="text-white/50 text-lg font-light">You can now use your new password to sign in.</p>
-            <Link href="/login" className="px-8 py-4 bg-white text-black font-medium text-sm self-start hover:bg-white/90 transition-colors">
+            <Link href="/login" className="px-8 py-4 bg-gradient-to-r from-brand to-brand-dim text-white font-semibold text-sm self-start rounded-lg shadow-lg shadow-brand/30 hover:shadow-xl hover:shadow-brand/40 transition-all hover:-translate-y-0.5">
               Go to Sign In →
             </Link>
           </motion.div>

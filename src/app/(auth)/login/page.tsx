@@ -42,11 +42,11 @@ function validatePassword(val: string) {
 }
 
 const ROLE_META: Record<string, { label: string; desc: string; color: string }> = {
-  faculty: { label: "Faculty", desc: "Manage courses, upload marks, generate COs", color: "text-brand border-brand/30 hover:bg-brand/5" },
-  subject_lead: { label: "Course Lead", desc: "Approve marks, track CO/PO attainment across courses", color: "text-insight border-insight/30 hover:bg-insight/5" },
-  department_head: { label: "Head of Department", desc: "Full department view, reports, year-end sign-off", color: "text-aurora border-aurora/30 hover:bg-aurora/5" },
-  admin: { label: "System Admin", desc: "User management, AY config, full system access", color: "text-alert border-alert/30 hover:bg-alert/5" },
-  student: { label: "Student", desc: "View enrolled courses, marks, and CO attainment", color: "text-cyan-400 border-cyan-400/30 hover:bg-cyan-400/5" },
+  faculty: { label: "Faculty", desc: "Manage courses, upload marks, generate COs", color: "text-brand border-brand/40 hover:bg-brand/10" },
+  subject_lead: { label: "Course Lead", desc: "Approve marks, track CO/PO attainment across courses", color: "text-insight border-insight/40 hover:bg-insight/10" },
+  department_head: { label: "Head of Department", desc: "Full department view, reports, year-end sign-off", color: "text-aurora border-aurora/40 hover:bg-aurora/10" },
+  admin: { label: "System Admin", desc: "User management, AY config, full system access", color: "text-alert border-alert/40 hover:bg-alert/10" },
+  student: { label: "Student", desc: "View enrolled courses, marks, and CO attainment", color: "text-cyan-300 border-cyan-300/40 hover:bg-cyan-300/10" },
 };
 
 export default function LoginPage() {
@@ -410,7 +410,7 @@ export default function LoginPage() {
                 </div>
                 <div className="flex flex-col gap-3">
                   <Link href="/forgot-password"
-                    className="flex items-center gap-3 px-8 py-4 bg-white text-black text-sm font-medium hover:bg-white/90 transition-colors">
+                    className="flex items-center gap-3 px-8 py-4 bg-gradient-to-r from-brand to-brand-dim text-white text-sm font-semibold rounded-lg shadow-lg shadow-brand/30 hover:shadow-xl hover:shadow-brand/40 transition-all hover:-translate-y-0.5">
                     Reset via Forgot Password <ArrowRight className="w-4 h-4" />
                   </Link>
                 </div>
@@ -514,7 +514,7 @@ export default function LoginPage() {
                     )}
                   </AnimatePresence>
                   <div className="flex justify-end mt-1">
-                    <Link href="/forgot-password" className="text-xs text-white/30 hover:text-white/60 transition-colors font-mono">
+                    <Link href="/forgot-password" className="text-xs text-white/40 hover:text-brand transition-colors font-mono font-medium">
                       Forgot password?
                     </Link>
                   </div>
@@ -556,7 +556,7 @@ export default function LoginPage() {
                     suppressHydrationWarning
                     type="submit"
                     disabled={isLoading || !email.trim() || !password.trim() || !dept || !selectedRole}
-                    className="flex items-center gap-3 px-8 py-4 bg-white text-black font-medium text-sm hover:bg-white/90 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                    className="flex items-center gap-3 px-8 py-4 bg-gradient-to-r from-brand to-brand-dim text-white font-semibold text-sm rounded-lg shadow-lg shadow-brand/30 hover:shadow-xl hover:shadow-brand/40 transition-all disabled:opacity-50 disabled:cursor-not-allowed hover:-translate-y-0.5"
                   >
                     {isLoading
                       ? <><Loader2 className="w-4 h-4 animate-spin" /> Authenticating</>
@@ -566,9 +566,9 @@ export default function LoginPage() {
               </motion.form>
             )}
 
-            <motion.p variants={fadeSlideUp} className="mt-12 text-white/30 text-sm font-light">
+            <motion.p variants={fadeSlideUp} className="mt-12 text-white/40 text-sm font-light">
               New to Nexus Engine?{" "}
-              <Link href="/register" className="text-white/60 hover:text-white transition-colors underline-offset-4 hover:underline">Request access →</Link>
+              <Link href="/register" className="text-brand hover:text-brand-light transition-colors underline-offset-4 hover:underline font-medium">Request access →</Link>
             </motion.p>
           </motion.div>
         </div>
